@@ -1,0 +1,62 @@
+<div class="card mb-4 shadow-lg rounded">
+  <div class="card-header bg-primary text-white text-center">
+    <h3 class="mb-0">Chiffrement</h3>
+  </div>
+
+  <!-- Message d'alerte en haut -->
+  <div class="card-body p-4">
+    <div *ngIf="encryptionMessage" class="alert mb-0 rounded-0 text-center " 
+       [ngClass]="encryptionSuccess ? 'alert-success' : 'alert-danger'">
+    {{ encryptionMessage }}
+  </div>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="encryptionForm" (ngSubmit)="encryptFile()">
+      <div class="row">
+        <!-- Sélection du fichier à chiffrer -->
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label class="form-label fw-bold">Fichier à chiffrer</label>
+            <input 
+              type="file" 
+              class="form-control" 
+              (change)="onFileSelect($event, 'fileToEncrypt')" 
+              accept=".txt,.json,.csv"
+            />
+            <div *ngIf="fileToEncryptError" class="text-danger">
+              <small>{{ fileToEncryptError }}</small>
+            </div>
+          </div>
+
+          <!-- Sélection de la clé publique -->
+          <div class="mb-3">
+            <label for="publicKey" class="form-label fw-bold">Clé publique (.pem)</label>
+            <input 
+              type="file" 
+              id="publicKey" 
+              class="form-control" 
+              (change)="onFileSelect($event, 'publicKeyFile')" 
+              accept=".pem"
+            />
+            <p class="text-muted mt-2">Format <strong>.pem</strong> requis.</p>
+            <div *ngIf="publicKeyError" class="text-danger">
+              <small>{{ publicKeyError }}</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bouton Chiffrer -->
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <button 
+            class="btn btn-primary px-4 py-2 fw-bold shadow-sm" 
+            type="submit" 
+            [disabled]="!fileToEncrypt || !publicKeyFile || encryptionForm.invalid"
+          >
+            <i class="fas fa-lock me-2"></i> Chiffrer
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="card mb-4 shadow-lg rounded">
+  <div class="card-header bg-primary text-white text-center">
+    <h3 class="mb-0">Envoi de fichiers sécurisés</h3>
+  </div>
+  <div class="card-body p-4">
+
+    <!-- Alerte Bootstrap pour afficher les erreurs ou succès -->
+    <div *ngIf="alertMessage" class="alert alert-{{alertType}} text-center" role="alert">
+      {{ alertMessage }}
+    </div>
+
+    <form>
+      <div class="row">
+        <div class="col-md-6">
+          <!-- Fichier chiffré à envoyer -->
+          <div class="mb-3">
+            <label for="fileToSend" class="form-label fw-bold">Fichier chiffré à envoyer</label>
+            <input
+              type="file"
+              id="fileToSend"
+              accept=".enc"
+              class="form-control"
+              (change)="onFileSelected($event, 'file')" />
+            <p *ngIf="fileToSend" class="text-success fw-bold">
+              <i class="fas fa-file me-2"></i> {{ fileToSend.name }}
+            </p>
+          </div>
+
+          <!-- Clé publique -->
+          <div class="mb-3">
+            <label for="publicKeyFile" class="form-label fw-bold">Clé publique</label>
+            <input
+              type="file"
+              id="publicKeyFile"
+              accept=".pem"
+              class="form-control"
+              (change)="onFileSelected($event, 'key')" />
+            <p *ngIf="publicKeyFile" class="text-success fw-bold">
+              <i class="fas fa-key me-2"></i> {{ publicKeyFile.name }}
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 d-flex flex-column justify-content-center ">
+          <!-- Bouton pour envoyer le fichier -->
+          <button type="button" class="btn btn-primary mb-3 w-50 mx-auto" (click)="sendFile()">
+            <i class="fas fa-upload me-2"></i> Envoyer le fichier
+          </button>
+
+          <!-- Bouton pour envoyer la clé publique -->
+          <button type="button" class="btn btn-success w-50 mx-auto" (click)="sendPublicKey()">
+            <i class="fas fa-key me-2"></i> Envoyer la clé publique
+          </button>
+        </div>
+      </div>
+
+      <!-- Section pour afficher l'état de l'envoi -->
+      <div *ngIf="uploadStatus" class="mt-4 text-center">
+        <h5 class="text-info"><i class="fas fa-spinner fa-spin me-2"></i> {{ uploadStatus }}</h5>
+      </div>
+      
+    </form>
+  </div>
+</div>

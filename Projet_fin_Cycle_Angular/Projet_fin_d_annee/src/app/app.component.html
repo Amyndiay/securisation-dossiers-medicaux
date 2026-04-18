@@ -1,0 +1,163 @@
+<div class="bg-dark-blue row vh-100">
+    <div class="col-2 bg-secondary">
+        <div class=" m-2 d-flex align-items-center">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvJH7KZgQCYKglhn9Ec9vH37DXw7MVliqG_DrZnaM8wd4mH6iZlie0pYRLi1yC0L39NpM&usqp=CAU" alt="Logo" class="img-fluid rounded-circle" style="height: 60px; width: 60px;">
+            <!-- <img src="../assets/images/Logo.png.webp" alt="Logo" class="img-fluid rounded-circle" > -->
+            <!-- <p class="p-0 m-0 text-white">2A-Sec</p> -->
+            <span class="fw-bold mx-2 fs-6 text-white">TDSI-Security</span>
+
+        </div>
+
+        <hr >
+
+        <ul class="list-group text-white ms-2 gap-2" style="line-height: 30px;">
+            <li><a routerLink="home" class="nav-link">Accueil</a></li><hr>
+            <li><a routerLink="generate" class="nav-link">Génération de clés</a></li><hr>
+            <li><a routerLink="chiffrement" class="nav-link">Chiffrement</a></li><hr>
+            <li><a routerLink="dechiffrement" class="nav-link">Déchiffrement</a></li><hr>
+            <li><a routerLink="signature" class="nav-link ">Signature </a></li><hr>
+            <li><a routerLink="verification" class="nav-link ">Verification</a></li><hr>
+            <li><a routerLink="envoie" class="nav-link ">Envoyer</a></li><hr>
+        </ul>
+
+    </div>
+    <div class="col-10 px-0">
+        <div class="">
+            <div class="bg-secondary py-1 mb-4 text-white text-center">
+                <p class="m-0">Bienvenue dans notre application</p>
+            </div>
+            <!-- Logo -->
+            <!-- <div class="text-center mb-4">
+              <img src="https://placehold.co/100" alt="Logo" class="img-fluid rounded-circle" style="max-height: 100px;">
+            </div> -->
+          
+            <div class="mx-4">
+
+                <router-outlet></router-outlet>
+
+                <!-- <div class="card mb-4">
+                    <div class="card-header">
+                      <h3>Génération de clés</h3>
+                    </div>
+                    <div class="card-body">
+                      <form >
+                        <div class="row">
+                          <div class="col-md-6">
+                            <label class="form-label ">Taille des clés  </label>
+                            <select>
+                              <option value="1024">1024</option>
+                              <option value="2048">2048</option>
+                              <option value="4096">4096</option>
+                            </select>
+                            
+                              <p class="text-black fs-15">Entrez deux nombres premiers p et q et utilisez le bouton pour générer les Cles.</p>
+                              <div>
+                                <label for="p">p = </label>
+                                <input type="number" id="p" />
+                              </div>
+                              <div>
+                                <label for="q">q = </label>
+                                <input type="number" id="q" />
+                              </div>
+                          </div>
+                          
+                          <div class="col-md-6 d-flex align-items-end">
+                            <button class="btn btn-primary" >
+                              Générer les clés
+                            </button>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h3>Chiffrement</h3>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label class="form-label">Sélectionner un fichier</label>
+                            <input type="file" >
+                            <div class="row mt-3">
+                              <div class="col-12">
+                                <button >
+                                  Importer clé publique
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                          <button >
+                            Chiffrer
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h3>Déchiffrement</h3>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label class="form-label">Sélectionner un fichier</label>
+                            <input type="file">
+                            <div class="row mt-3">
+                              <div class="col-12">
+                                <button >
+                                  Importer clé privee
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6 d-flex align-items-end">
+                          <button >
+                            Déchiffrer
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                
+                  <div class="card mb-4">
+                    <div class="card-header">
+                      <h3>Signature Numérique</h3>
+                    </div>
+                    <div class="card-body">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="mb-3">
+                            <label class="form-label">Fichier à signer</label>
+                            <input type="file">
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="d-flex gap-2">
+                            <button >Signer</button>
+                            <button >Valider la Signature</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row mt-3">
+                        <div class="col-12">
+                          <button >
+                            Importer clé publique
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+            </div> -->
+          
+          </div>
+        
+    </div>
+</div>

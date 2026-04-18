@@ -1,0 +1,53 @@
+<div class="row vh-100">
+    <div class="col-2 bg-primary px-4 pt-2">
+        <div class="d-flex align-items-center gap-2">
+            <div class="bg-white rounded-circle" style="height: 70px; width: 70px;">  
+
+            </div>
+            <h4 class="text-white">Logo</h4>
+        </div>
+        <hr>
+
+        <ul class="list-group">
+            <li class="list-group-item">Generation des cles</li>
+            <li class="list-group-item">Chiffrement</li>
+            <li class="list-group-item">Dechiffrement</li>
+            <li class="list-group-item">Signature numerique</li>
+        </ul>
+    </div>
+    <div class="col-10 bg-secondary px-0">
+        <div class="text-center py-2 bg-white">
+            <p class="fs-5">Bienvenue dans notre application cryptographique</p>
+        </div>
+        <div>
+            <div class="border d-flex gap-2 ">
+                <label for="keySize">Taille des clés : </label>
+                <select id="keySize">
+                  <option value="1024">1024 bits</option>
+                  <option value="2048">2048 bits</option>
+                  <option value="4096">4096 bits</option>
+                </select> 
+            </div>
+            <div>
+                <p class="text-white fs-5">Entrez deux nombres premiers p et q et utilisez le bouton pour générer les Cles.</p>
+                <div>
+                  <label for="p">p = </label>
+                  <input type="number" id="p" />
+                </div>
+                <div>
+                  <label for="q">q = </label>
+                  <input type="number" id="q" />
+                </div>
+                <button class="text-white">Générer les cles</button>
+                <div id="result" style="margin-top: 10px;">
+                  <!-- Résultat calculé sera affiché ici si vous ajoutez du JS -->
+                </div>
+              </div>
+        </div>
+
+        
+        <div>
+       
+        </div>
+    </div>
+</div>

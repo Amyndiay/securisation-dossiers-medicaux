@@ -1,0 +1,67 @@
+<div class="card mb-0 shadow-lg rounded">
+  <!-- En-tête de la carte -->
+  <div class="card-header bg-primary text-white text-center">
+    <h3 class="mb-0">Déchiffrement</h3>
+  </div>
+
+  <!-- Corps de la carte -->
+  <div class="card-body p-4">
+    <!-- Affichage du message de déchiffrement -->
+    <div *ngIf="decryptionMessage" class="alert text-center" [ngClass]="{
+      'alert-success': decryptionSuccess === true,
+      'alert-danger': decryptionSuccess === false,
+      'alert-warning': decryptionSuccess === null
+    }">
+      {{ decryptionMessage }}
+    </div>
+
+    <form [formGroup]="decryptionForm" (ngSubmit)="decryptFile()">
+      <div class="row">
+        <!-- Colonne gauche : Import de fichier -->
+        <div class="col-md-6">
+          <!-- Fichier à déchiffrer -->
+          <div class="mb-3">
+            <label for="fileToDecrypt" class="form-label fw-bold">Sélectionner un fichier à déchiffrer</label>
+            <input
+              type="file"
+              id="fileToDecrypt"
+              class="form-control"
+              (change)="onFileSelect($event, 'fileToDecrypt')"
+              accept=".enc"
+            />
+            <div *ngIf="fileToDecryptError" class="text-danger">
+              <small>{{ fileToDecryptError }}</small>
+            </div>
+          </div>
+
+          <!-- Fichier clé privée -->
+          <div class="mb-3">
+            <label for="privateKeyFile" class="form-label fw-bold">Sélectionnez votre fichier clé privée (.pem)</label>
+            <input
+              type="file"
+              id="privateKeyFile"
+              class="form-control"
+              (change)="onFileSelect($event, 'privateKeyFile')"
+              accept=".pem"
+            />
+            <div *ngIf="privateKeyError" class="text-danger">
+              <small>{{ privateKeyError }}</small>
+            </div>
+            <p class="text-muted mt-2">Seuls les fichiers au format <strong>.pem</strong> sont acceptés.</p>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Bouton Déchiffrer -->
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <button
+            class="btn btn-primary px-4 py-2 fw-bold shadow-sm"
+            type="submit"
+            [disabled]="decryptionForm.invalid || !fileToDecrypt || !privateKeyFile"
+          >
+            <i class="fas fa-unlock me-2"></i> Déchiffrer
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+<div class="card mb-4 shadow-lg rounded">
+  <!-- En-tête de la carte -->
+  <div class="card-header bg-primary text-white text-center">
+    <h3 class="mb-0">Signature de Fichier</h3>
+  </div>
+
+  <!-- Corps de la carte -->
+  <div class="card-body p-4">
+    <!-- Affichage du message de signature -->
+    <div *ngIf="signatureMessage" class="alert text-center" [ngClass]="{'alert-success': signatureSuccess, 'alert-danger': !signatureSuccess}">
+      {{ signatureMessage }}
+    </div>
+
+    <form [formGroup]="signatureForm" (ngSubmit)="signFile()">
+      <div class="row">
+        <!-- Colonne gauche : Sélection des fichiers -->
+        <div class="col-md-6">
+          <!-- Fichier à signer -->
+          <div class="mb-3">
+            <label for="fileToSign" class="form-label fw-bold">Fichier à signer</label>
+            <input
+              type="file"
+              id="fileToSign"
+              class="form-control"
+              (change)="onFileSelect($event, 'fileToSign')"
+              accept=".txt,.docx,.pdf,.xlsx"
+            />
+            <div *ngIf="fileToSignError" class="text-danger mt-1">
+              <small>{{ fileToSignError }}</small>
+            </div>
+          </div>
+
+          <!-- Clé privée -->
+          <div class="mb-3">
+            <label for="privateKeyFile" class="form-label fw-bold">Clé privée (.pem)</label>
+            <input
+              type="file"
+              id="privateKeyFile"
+              class="form-control"
+              (change)="onFileSelect($event, 'privateKeyFile')"
+              accept=".pem"
+            />
+            <div *ngIf="privateKeyError" class="text-danger mt-1">
+              <small>{{ privateKeyError }}</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Bouton de signature -->
+        <div class="col-md-6 d-flex align-items-center justify-content-center">
+          <button
+            type="submit"
+            class="btn btn-primary px-4 fw-bold"
+            [disabled]="!fileToSign || !privateKeyFile"
+          >
+            <i class="fas fa-pen me-2"></i> Signer le Fichier
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

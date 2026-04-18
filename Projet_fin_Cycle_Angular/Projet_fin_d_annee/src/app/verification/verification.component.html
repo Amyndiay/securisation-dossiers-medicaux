@@ -1,0 +1,78 @@
+<div class="card mb-4 shadow-lg rounded">
+    <!-- En-tête de la carte -->
+    <div class="card-header bg-primary text-white text-center">
+      <h3 class="mb-0">Vérification de Signature</h3>
+    </div>
+  
+    <!-- Corps de la carte -->
+    <div class="card-body p-4">
+      <!-- Affichage du message de vérification -->
+      <div *ngIf="verificationMessage" class="alert text-center" [ngClass]="{'alert-success': verificationSuccess, 'alert-danger': !verificationSuccess}">
+        {{ verificationMessage }}
+      </div>
+  
+      <form [formGroup]="signatureForm" (ngSubmit)="verifierSignature()">
+        <div class="row">
+          <!-- Colonne gauche : Sélection des fichiers -->
+          <div class="col-md-6">
+            <!-- Fichier original -->
+            <div class="mb-3">
+              <label for="fileToSign" class="form-label fw-bold">Fichier original</label>
+              <input
+                type="file"
+                id="fileToSign"
+                class="form-control"
+                (change)="onFileSelect($event, 'fileToSign')"
+                accept=".txt,.docx,.pdf"
+              />
+              <div *ngIf="fileToSignError" class="text-danger mt-1">
+                <small>{{ fileToSignError }}</small>
+              </div>
+            </div>
+  
+            <!-- Fichier signé -->
+            <div class="mb-3">
+              <label for="signedFile" class="form-label fw-bold">Fichier signé</label>
+              <input
+                type="file"
+                id="signedFile"
+                class="form-control"
+                (change)="onFileSelect($event, 'signedFile')"
+                accept=".sig"
+              />
+              <div *ngIf="signedFileError" class="text-danger mt-1">
+                <small>{{ signedFileError }}</small>
+              </div>
+            </div>
+  
+            <!-- Clé publique -->
+            <div class="mb-3">
+              <label for="publicKeyFile" class="form-label fw-bold">Clé publique (.pem)</label>
+              <input
+                type="file"
+                id="publicKeyFile"
+                class="form-control"
+                (change)="onFileSelect($event, 'publicKeyFile')"
+                accept=".pem"
+              />
+              <div *ngIf="publicKeyError" class="text-danger mt-1">
+                <small>{{ publicKeyError }}</small>
+              </div>
+              <p class="text-muted mt-2">Seuls les fichiers au format <strong>.pem</strong> sont acceptés.</p>
+            </div>
+          </div>
+  
+          <!-- Colonne droite : Bouton de vérification -->
+          <div class="col-md-6 d-flex align-items-center justify-content-center">
+            <button
+              type="submit"
+              class="btn btn-primary px-4 fw-bold"
+              [disabled]="!fileToSign || !signedFile || !publicKeyFile"
+            >
+              <i class="fas fa-check me-2"></i> Vérifier la Signature
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
